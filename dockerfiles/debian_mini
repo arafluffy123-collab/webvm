@@ -1,6 +1,6 @@
 FROM --platform=linux/386 docker.io/i386/debian:buster
 ARG DEBIAN_FRONTEND=noninteractive
-RUN echo "deb [trusted=yes] http://archive.debian.org/debian buster main contrib non-free" > /etc/apt/sources.list && \
+RUN echo "deb [trusted=yes] http://151.101.2 buster main contrib non-free" > /etc/apt/sources.list && \
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox && \
     apt-get -o Acquire::Check-Valid-Until=false update && apt-get -y upgrade
 RUN apt-get -y install apt-utils gcc \
