@@ -1,6 +1,7 @@
 FROM --platform=linux/386 docker.io/i386/debian:bookworm
 ARG DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get -y upgrade
+RUN sed -i 's|deb.debian.org|mirrors.kernel.org|g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get -o Acquire::ForceIPv4=true update && apt-get -y upgrade
 RUN apt-get -y install apt-utils gcc \
 	python3 vim unzip ruby nodejs \
 	fakeroot dbus base whiptail hexedit \
