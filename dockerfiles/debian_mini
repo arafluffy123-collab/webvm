@@ -1,6 +1,6 @@
 FROM --platform=linux/386 docker.io/i386/debian:bookworm
 ARG DEBIAN_FRONTEND=noninteractive
-RUN printf "151.101.2.132 deb.debian.org\n" >> /etc/hosts && \
+RUN sed -i 's|deb.debian.org|151.101.2.132|g' /etc/apt/sources.list.d/debian.sources && \
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox && \
     apt-get -o Acquire::ForceIPv4=true update && apt-get -y upgrade
 RUN apt-get -y install apt-utils gcc \
