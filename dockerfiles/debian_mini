@@ -1,7 +1,8 @@
 FROM --platform=linux/386 docker.io/i386/debian:bookworm
 ARG DEBIAN_FRONTEND=noninteractive
-RUN echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox && \
-    apt-get update && apt-get -y upgrade
+RUN printf "151.101.2.132 deb.debian.org\n" >> /etc/hosts && \
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox && \
+    apt-get -o Acquire::ForceIPv4=true update && apt-get -y upgrade
 RUN apt-get -y install apt-utils gcc \
 	python3 vim unzip ruby nodejs \
 	fakeroot dbus base whiptail hexedit \
